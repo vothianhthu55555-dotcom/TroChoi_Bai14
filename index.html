@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bài 14 - Viết kịch bản cho chương trình</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:15px;
+
+    font-family:"Segoe UI",Arial,sans-serif;
+
+    background:
+        radial-gradient(circle at 8% 12%,#ffd166 0 30px,transparent 31px),
+        radial-gradient(circle at 92% 15%,#ff8fab 0 38px,transparent 39px),
+        radial-gradient(circle at 88% 88%,#72ddf7 0 45px,transparent 46px),
+        linear-gradient(
+            135deg,
+            #dff9ff,
+            #fff0f7,
+            #fff9d9
+        );
+}
+
+
+/* =========================
+   KHUNG
+========================= */
+
+.lesson-card{
+    width:500px;
+    max-width:97%;
+    position:relative;
+}
+
+.diamond-frame{
+    padding:5px;
+
+    border-radius:30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff477e,
+            #ff9f1c,
+            #ffd166,
+            #06d6a0,
+            #3a86ff,
+            #9b5de5
+        );
+
+    box-shadow:
+        0 9px 0 rgba(82,43,125,.3),
+        0 20px 40px rgba(0,0,0,.18);
+}
+
+.content{
+    background:#f8ffff;
+
+    border-radius:25px;
+
+    padding:17px;
+
+    text-align:center;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.content:before{
+    content:"";
+
+    position:absolute;
+
+    width:110px;
+    height:110px;
+
+    background:#caffbf;
+
+    border-radius:50%;
+
+    top:-60px;
+    left:-45px;
+}
+
+.content:after{
+    content:"";
+
+    position:absolute;
+
+    width:95px;
+    height:95px;
+
+    background:#ffc8dd;
+
+    border-radius:50%;
+
+    right:-45px;
+    bottom:-45px;
+}
+
+
+/* =========================
+   TIÊU ĐỀ
+========================= */
+
+.badge{
+    display:inline-block;
+
+    position:relative;
+    z-index:5;
+
+    padding:7px 14px;
+
+    border-radius:22px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #7b2cbf,
+            #3a86ff
+        );
+
+    color:white;
+
+    font-size:12px;
+
+    font-weight:800;
+}
+
+h1{
+    position:relative;
+    z-index:5;
+
+    margin:8px 0 3px;
+
+    color:#073b5c;
+
+    font-size:23px;
+}
+
+h1 span{
+    color:#ff477e;
+}
+
+.description{
+    position:relative;
+    z-index:5;
+
+    color:#426477;
+
+    font-size:13px;
+
+    line-height:1.45;
+
+    margin:4px auto 10px;
+}
+
+
+/* =========================
+   THÔNG TIN
+========================= */
+
+.info-row{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:7px;
+
+    flex-wrap:wrap;
+
+    position:relative;
+
+    z-index:10;
+
+    margin-bottom:9px;
+}
+
+.info{
+
+    padding:6px 11px;
+
+    border-radius:14px;
+
+    font-size:11px;
+
+    font-weight:800;
+}
+
+.question{
+    background:#bde0fe;
+    color:#24527a;
+}
+
+.score{
+    background:#ffc8dd;
+    color:#9b2754;
+}
+
+.correct{
+    background:#caffbf;
+    color:#247a3d;
+}
+
+
+/* =========================
+   SÂN KHẤU
+========================= */
+
+.stage{
+
+    height:150px;
+
+    border-radius:20px;
+
+    border:4px solid white;
+
+    position:relative;
+
+    overflow:hidden;
+
+    background:
+        linear-gradient(
+            #8cdbff 0%,
+            #6bc7ee 55%,
+            #78bd58 56%,
+            #4d9d3e 100%
+        );
+
+    box-shadow:
+        0 5px 15px rgba(0,100,160,.2);
+}
+
+
+/* MÂY */
+
+.cloud{
+
+    position:absolute;
+
+    width:55px;
+    height:18px;
+
+    background:white;
+
+    border-radius:20px;
+
+    opacity:.8;
+}
+
+.cloud:before,
+.cloud:after{
+
+    content:"";
+
+    position:absolute;
+
+    background:white;
+
+    border-radius:50%;
+}
+
+.cloud:before{
+
+    width:27px;
+    height:27px;
+
+    left:8px;
+    top:-14px;
+}
+
+.cloud:after{
+
+    width:32px;
+    height:32px;
+
+    right:4px;
+    top:-18px;
+}
+
+.cloud1{
+
+    left:25px;
+    top:25px;
+}
+
+.cloud2{
+
+    right:35px;
+    top:40px;
+
+    transform:scale(.7);
+}
+
+
+/* MẶT TRỜI */
+
+.sun{
+
+    position:absolute;
+
+    right:25px;
+    top:13px;
+
+    font-size:38px;
+}
+
+
+/* CÂY */
+
+.tree{
+
+    position:absolute;
+
+    right:25px;
+    bottom:15px;
+
+    font-size:55px;
+}
+
+
+/* NHÂN VẬT */
+
+.character{
+
+    position:absolute;
+
+    left:65px;
+    bottom:22px;
+
+    font-size:58px;
+
+    z-index:10;
+
+    transition:
+        .7s;
+
+    filter:
+        drop-shadow(
+            0 5px 4px rgba(0,0,0,.25)
+        );
+}
+
+
+/* HIỆU ỨNG */
+
+.character.move{
+
+    animation:
+        jump .5s infinite alternate;
+}
+
+@keyframes jump{
+
+    from{
+        transform:translateY(0);
+    }
+
+    to{
+        transform:translateY(-9px);
+    }
+}
+
+
+/* =========================
+   CÂU HỎI
+========================= */
+
+.question-box{
+
+    margin-top:10px;
+
+    position:relative;
+
+    z-index:10;
+
+    background:white;
+
+    border-radius:17px;
+
+    padding:12px;
+
+    box-shadow:
+        0 4px 12px rgba(0,0,0,.1);
+}
+
+.question-title{
+
+    color:#7b2cbf;
+
+    font-size:14px;
+
+    font-weight:900;
+
+    margin-bottom:7px;
+}
+
+
+/* =========================
+   ĐÁP ÁN
+========================= */
+
+.answers{
+
+    display:grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap:7px;
+}
+
+.answer{
+
+    border:none;
+
+    padding:10px 7px;
+
+    border-radius:13px;
+
+    background:#edf7ff;
+
+    color:#24527a;
+
+    font-size:12px;
+
+    font-weight:800;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 3px 0 #c4ddeb;
+
+    transition:.2s;
+}
+
+.answer:hover{
+
+    transform:translateY(-2px);
+
+    background:#dff3ff;
+}
+
+.answer:active{
+
+    transform:translateY(2px);
+}
+
+.answer.correct-answer{
+
+    background:#b7efc5;
+
+    color:#176b36;
+
+    box-shadow:
+        0 3px 0 #79c98d;
+}
+
+.answer.wrong-answer{
+
+    background:#ffc4c4;
+
+    color:#a32828;
+
+    box-shadow:
+        0 3px 0 #dc7777;
+}
+
+
+/* =========================
+   THÔNG BÁO
+========================= */
+
+.message{
+
+    min-height:25px;
+
+    margin-top:8px;
+
+    position:relative;
+
+    z-index:10;
+
+    color:#7b2cbf;
+
+    font-size:12px;
+
+    font-weight:800;
+}
+
+
+/* =========================
+   NÚT
+========================= */
+
+.buttons{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:8px;
+
+    margin-top:7px;
+
+    position:relative;
+
+    z-index:10;
+}
+
+button{
+
+    border:none;
+
+    cursor:pointer;
+
+    border-radius:22px;
+
+    padding:9px 15px;
+
+    color:white;
+
+    font-family:inherit;
+
+    font-weight:800;
+}
+
+.start{
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff477e,
+            #ff9f1c
+        );
+
+    box-shadow:
+        0 4px 0 #d93662;
+}
+
+.reset{
+
+    background:#06a77d;
+
+    box-shadow:
+        0 4px 0 #087f5b;
+}
+
+
+/* =========================
+   KẾT QUẢ
+========================= */
+
+.result{
+
+    display:none;
+
+    position:absolute;
+
+    z-index:100;
+
+    left:50%;
+    top:50%;
+
+    transform:
+        translate(-50%,-50%);
+
+    width:88%;
+
+    padding:22px;
+
+    text-align:center;
+
+    background:
+        rgba(255,255,255,.97);
+
+    border-radius:22px;
+
+    box-shadow:
+        0 10px 35px rgba(0,0,0,.25);
+}
+
+.result-icon{
+
+    font-size:55px;
+}
+
+.result h2{
+
+    margin:5px;
+
+    color:#7b2cbf;
+
+    font-size:22px;
+}
+
+.final-score{
+
+    color:#ff477e;
+
+    font-size:30px;
+
+    font-weight:900;
+
+    margin:8px;
+}
+
+.result p{
+
+    color:#426477;
+
+    font-size:13px;
+
+    line-height:1.5;
+}
+
+
+/* =========================
+   HÌNH THOI
+========================= */
+
+.shape{
+
+    position:absolute;
+
+    width:17px;
+    height:17px;
+
+    transform:rotate(45deg);
+
+    z-index:30;
+}
+
+.s1{
+
+    left:-7px;
+    top:55px;
+
+    background:#ff477e;
+}
+
+.s2{
+
+    right:-7px;
+    top:115px;
+
+    background:#00b4d8;
+}
+
+.s3{
+
+    left:8px;
+    bottom:40px;
+
+    background:#ffd166;
+}
+
+.s4{
+
+    right:4px;
+    bottom:35px;
+
+    background:#9b5de5;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:500px){
+
+    .content{
+        padding:13px;
+    }
+
+    h1{
+        font-size:20px;
+    }
+
+    .description{
+        font-size:12px;
+    }
+
+    .stage{
+        height:135px;
+    }
+
+    .character{
+        font-size:48px;
+    }
+
+    .tree{
+        font-size:45px;
+    }
+
+    .answers{
+        grid-template-columns:1fr;
+    }
+
+    .answer{
+        padding:8px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<div class="lesson-card">
+
+
+    <div class="shape s1"></div>
+    <div class="shape s2"></div>
+    <div class="shape s3"></div>
+    <div class="shape s4"></div>
+
+
+    <div class="diamond-frame">
+
+
+        <div class="content">
+
+
+            <div class="badge">
+                💻 BÀI 14 • VIẾT KỊCH BẢN
+            </div>
+
+
+            <h1>
+                🎬 <span>CHÚ MÈO LÀM GÌ TIẾP?</span>
+            </h1>
+
+
+            <p class="description">
+                Hãy suy nghĩ về thứ tự các hành động
+                và chọn việc nhân vật cần làm tiếp theo.
+            </p>
+
+
+            <!-- THÔNG TIN -->
+
+            <div class="info-row">
+
+                <div class="info question">
+
+                    ❓ Câu:
+                    <span id="questionNumber">
+                        1
+                    </span>/8
+
+                </div>
+
+
+                <div class="info score">
+
+                    ⭐ Điểm:
+                    <span id="score">
+                        0
+                    </span>
+
+                </div>
+
+
+                <div class="info correct">
+
+                    ✅ Đúng:
+                    <span id="correct">
+                        0
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- SÂN KHẤU -->
+
+            <div class="stage">
+
+                <div class="sun">
+                    ☀️
+                </div>
+
+
+                <div class="cloud cloud1"></div>
+
+                <div class="cloud cloud2"></div>
+
+
+                <div class="tree">
+                    🌳
+                </div>
+
+
+                <div
+                    id="character"
+                    class="character"
+                >
+                    🐱
+                </div>
+
+            </div>
+
+
+            <!-- CÂU HỎI -->
+
+            <div class="question-box">
+
+                <div
+                    id="questionText"
+                    class="question-title"
+                >
+                    🐱 Chú mèo đang đứng trước cửa.
+                    Muốn đi vào nhà, chú mèo cần làm gì?
+                </div>
+
+
+                <div
+                    id="answers"
+                    class="answers"
+                >
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="message"
+                class="message"
+            >
+                💡 Hãy chọn hành động tiếp theo
+                của nhân vật.
+            </div>
+
+
+            <div class="buttons">
+
+                <button
+                    class="reset"
+                    onclick="resetGame()"
+                >
+                    🔄 CHƠI LẠI
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- KẾT QUẢ -->
+
+    <div
+        id="result"
+        class="result"
+    >
+
+        <div
+            id="resultIcon"
+            class="result-icon"
+        >
+            🏆
+        </div>
+
+
+        <h2>
+            Hoàn thành!
+        </h2>
+
+
+        <div class="final-score">
+
+            <span id="finalScore">
+                0
+            </span>
+
+            điểm
+
+        </div>
+
+
+        <p id="resultText">
+            Em đã hoàn thành thử thách!
+        </p>
+
+
+        <button
+            class="start"
+            onclick="resetGame()"
+        >
+            🔄 CHƠI LẠI
+        </button>
+
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+
+/* =====================================
+   DỮ LIỆU CÂU HỎI
+===================================== */
+
+const questions = [
+
+    {
+        text:
+        "🐱 Chú mèo đang đứng trước cửa. Muốn đi vào nhà, chú mèo cần làm gì?",
+
+        answers:[
+            "🗣️ Nói xin chào",
+            "🚶 Đi vào nhà",
+            "💤 Đi ngủ",
+            "🏃 Chạy ra ngoài"
+        ],
+
+        correct:1,
+
+        action:"walk"
+    },
+
+
+    {
+        text:
+        "🐱 Chú mèo đã đi đến trước cửa. Muốn mở cửa, việc nào nên làm?",
+
+        answers:[
+            "👋 Vẫy tay",
+            "💤 Đi ngủ",
+            "🚪 Mở cửa",
+            "🏃 Chạy đi"
+        ],
+
+        correct:2,
+
+        action:"door"
+    },
+
+
+    {
+        text:
+        "🐱 Chú mèo vừa gặp bạn. Hành động nào nên xảy ra trước?",
+
+        answers:[
+            "👋 Chào bạn",
+            "💤 Đi ngủ",
+            "🏠 Đi về nhà",
+            "🏃 Chạy thật nhanh"
+        ],
+
+        correct:0,
+
+        action:"hello"
+    },
+
+
+    {
+        text:
+        "🐱 Sau khi chào bạn, chú mèo muốn nói chuyện. Việc tiếp theo là gì?",
+
+        answers:[
+            "🏃 Bỏ chạy",
+            "🗣️ Nói chuyện",
+            "💤 Ngủ",
+            "🌳 Leo cây"
+        ],
+
+        correct:1,
+
+        action:"talk"
+    },
+
+
+    {
+        text:
+        "🐱 Chú mèo muốn lấy quả táo trên bàn. Trước tiên cần làm gì?",
+
+        answers:[
+            "🍎 Ăn táo",
+            "🚶 Đi đến bàn",
+            "💤 Ngủ",
+            "🏃 Chạy ra ngoài"
+        ],
+
+        correct:1,
+
+        action:"walk"
+    },
+
+
+    {
+        text:
+        "🐱 Chú mèo đã đến bên chiếc bàn. Tiếp theo cần làm gì để lấy táo?",
+
+        answers:[
+            "🙋 Đưa tay lấy táo",
+            "🚪 Mở cửa",
+            "💤 Đi ngủ",
+            "🏃 Chạy đi"
+        ],
+
+        correct:0,
+
+        action:"take"
+    },
+
+
+    {
+        text:
+        "🐱 Chú mèo đã lấy được quả táo. Bây giờ chú muốn ăn. Làm gì tiếp?",
+
+        answers:[
+            "🏃 Chạy đi",
+            "🍎 Ăn táo",
+            "🌳 Leo cây",
+            "🚪 Mở cửa"
+        ],
+
+        correct:1,
+
+        action:"eat"
+    },
+
+
+    {
+        text:
+        "🐱 Sau khi hoàn thành công việc, chú mèo muốn kết thúc kịch bản. Nên làm gì?",
+
+        answers:[
+            "👋 Nói tạm biệt",
+            "💤 Làm lại từ đầu",
+            "🏃 Chạy lung tung",
+            "😴 Ngủ ngay"
+        ],
+
+        correct:0,
+
+        action:"bye"
+    }
+
+];
+
+
+/* =====================================
+   BIẾN
+===================================== */
+
+let currentQuestion = 0;
+
+let score = 0;
+
+let correctCount = 0;
+
+let locked = false;
+
+
+/* =====================================
+   PHẦN TỬ
+===================================== */
+
+const questionText =
+    document.getElementById(
+        "questionText"
+    );
+
+const answers =
+    document.getElementById(
+        "answers"
+    );
+
+const scoreText =
+    document.getElementById(
+        "score"
+    );
+
+const correctText =
+    document.getElementById(
+        "correct"
+    );
+
+const questionNumber =
+    document.getElementById(
+        "questionNumber"
+    );
+
+const message =
+    document.getElementById(
+        "message"
+    );
+
+const character =
+    document.getElementById(
+        "character"
+    );
+
+const result =
+    document.getElementById(
+        "result"
+    );
+
+const finalScore =
+    document.getElementById(
+        "finalScore"
+    );
+
+const resultText =
+    document.getElementById(
+        "resultText"
+    );
+
+const resultIcon =
+    document.getElementById(
+        "resultIcon"
+    );
+
+
+/* =====================================
+   HIỂN THỊ CÂU HỎI
+===================================== */
+
+function loadQuestion(){
+
+    locked = false;
+
+
+    const q =
+        questions[currentQuestion];
+
+
+    questionNumber.innerText =
+        currentQuestion + 1;
+
+
+    questionText.innerText =
+        q.text;
+
+
+    answers.innerHTML =
+        "";
+
+
+    q.answers.forEach(
+        function(answer,index){
+
+            const button =
+                document.createElement(
+                    "button"
+                );
+
+
+            button.className =
+                "answer";
+
+
+            button.innerText =
+                answer;
+
+
+            button.onclick =
+                function(){
+
+                    checkAnswer(
+                        index,
+                        button
+                    );
+
+                };
+
+
+            answers.appendChild(
+                button
+            );
+
+        }
+    );
+
+
+    character.innerText =
+        "🐱";
+
+    character.style.left =
+        "65px";
+
+    character.classList.remove(
+        "move"
+    );
+
+}
+
+
+/* =====================================
+   KIỂM TRA ĐÁP ÁN
+===================================== */
+
+function checkAnswer(
+    selected,
+    button
+){
+
+    if(locked) return;
+
+    locked = true;
+
+
+    const q =
+        questions[currentQuestion];
+
+
+    const allButtons =
+        document.querySelectorAll(
+            ".answer"
+        );
+
+
+    if(
+        selected ===
+        q.correct
+    ){
+
+        /* ĐÚNG */
+
+        button.classList.add(
+            "correct-answer"
+        );
+
+
+        score += 10;
+
+        correctCount++;
+
+
+        scoreText.innerText =
+            score;
+
+
+        correctText.innerText =
+            correctCount;
+
+
+        message.innerText =
+            "🎉 Chính xác! Hãy xem nhân vật thực hiện hành động.";
+
+
+        playAction(
+            q.action
+        );
+
+
+    }else{
+
+        /* SAI */
+
+        button.classList.add(
+            "wrong-answer"
+        );
+
+
+        allButtons[
+            q.correct
+        ].classList.add(
+            "correct-answer"
+        );
+
+
+        message.innerText =
+            "🤔 Chưa đúng! Đáp án đúng đã được đánh dấu.";
+
+    }
+
+
+    setTimeout(
+        nextQuestion,
+        1500
+    );
+
+}
+
+
+/* =====================================
+   NHÂN VẬT THỰC HIỆN HÀNH ĐỘNG
+===================================== */
+
+function playAction(action){
+
+    character.classList.add(
+        "move"
+    );
+
+
+    if(action === "walk"){
+
+        character.innerText =
+            "🐱";
+
+        character.style.left =
+            "250px";
+
+    }
+
+
+    if(action === "door"){
+
+        character.innerText =
+            "🚪";
+
+        character.style.left =
+            "330px";
+
+    }
+
+
+    if(action === "hello"){
+
+        character.innerText =
+            "👋";
+
+        character.style.left =
+            "170px";
+
+    }
+
+
+    if(action === "talk"){
+
+        character.innerText =
+            "🗣️";
+
+        character.style.left =
+            "200px";
+
+    }
+
+
+    if(action === "take"){
+
+        character.innerText =
+            "🙋";
+
+        character.style.left =
+            "300px";
+
+    }
+
+
+    if(action === "eat"){
+
+        character.innerText =
+            "😋";
+
+        character.style.left =
+            "300px";
+
+    }
+
+
+    if(action === "bye"){
+
+        character.innerText =
+            "👋";
+
+        character.style.left =
+            "120px";
+
+    }
+
+}
+
+
+/* =====================================
+   CÂU TIẾP THEO
+===================================== */
+
+function nextQuestion(){
+
+    currentQuestion++;
+
+
+    if(
+        currentQuestion >=
+        questions.length
+    ){
+
+        showResult();
+
+        return;
+
+    }
+
+
+    loadQuestion();
+
+}
+
+
+/* =====================================
+   KẾT QUẢ
+===================================== */
+
+function showResult(){
+
+    result.style.display =
+        "block";
+
+
+    finalScore.innerText =
+        score;
+
+
+    if(
+        correctCount >= 7
+    ){
+
+        resultIcon.innerText =
+            "🏆";
+
+        resultText.innerText =
+            "Xuất sắc! Em đã hiểu rất tốt "
+            +
+            "cách sắp xếp các hành động "
+            +
+            "để tạo thành một kịch bản.";
+
+    }
+    else if(
+        correctCount >= 5
+    ){
+
+        resultIcon.innerText =
+            "🌟";
+
+        resultText.innerText =
+            "Rất tốt! Em đã biết cách "
+            +
+            "xác định hành động tiếp theo "
+            +
+            "trong một kịch bản.";
+
+    }
+    else{
+
+        resultIcon.innerText =
+            "🐱";
+
+        resultText.innerText =
+            "Em hãy chơi lại và chú ý "
+            +
+            "đến thứ tự của các hành động nhé!";
+
+    }
+
+}
+
+
+/* =====================================
+   CHƠI LẠI
+===================================== */
+
+function resetGame(){
+
+    currentQuestion = 0;
+
+    score = 0;
+
+    correctCount = 0;
+
+    locked = false;
+
+
+    scoreText.innerText =
+        "0";
+
+
+    correctText.innerText =
+        "0";
+
+
+    result.style.display =
+        "none";
+
+
+    message.innerText =
+        "💡 Hãy chọn hành động tiếp theo của nhân vật.";
+
+
+    loadQuestion();
+
+}
+
+
+/* =====================================
+   KHỞI ĐỘNG
+===================================== */
+
+loadQuestion();
+
+
+</script>
+
+</body>
+</html>
